@@ -83,13 +83,13 @@ export default function Sidebar({ collapsed, setCollapsed }) {
     <motion.aside
       animate={{ width: collapsed ? 72 : 256 }}
       transition={{ duration: 0.2, ease: 'easeInOut' }}
-      className="fixed left-0 top-0 h-screen z-40 flex flex-col bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 overflow-hidden"
+      className="fixed left-0 top-0 h-screen z-40 flex flex-col bg-[#fbfaf7] dark:bg-[#1d211b] border-r border-[#e7e3d8] dark:border-[#34332d] overflow-hidden"
     >
       {/* Logo */}
-      <div className="flex items-center h-14 px-4 border-b border-slate-200 dark:border-slate-800 flex-shrink-0">
+      <div className="flex items-center h-16 px-4 border-b border-[#e7e3d8] dark:border-[#34332d] flex-shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-8 h-8 rounded-lg bg-navy-700 flex items-center justify-center flex-shrink-0">
-            <GitBranch className="w-4 h-4 text-white" />
+          <div className="w-9 h-9 rounded-lg bg-[#315e49] flex items-center justify-center flex-shrink-0 shadow-sm">
+            <GitBranch className="w-[17px] h-[17px] text-white" />
           </div>
           <AnimatePresence>
             {!collapsed && (

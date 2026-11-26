@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Eye, EyeOff, GitBranch, Loader2, CheckCircle2, ShieldCheck, BarChart3, Sparkles } from 'lucide-react';
+import { Eye, EyeOff, GitBranch, Loader2, ShieldCheck, BarChart3, Workflow } from 'lucide-react';
 import { loginUser, clearError } from '../../store/slices/authSlice';
 import toast from 'react-hot-toast';
 
@@ -10,7 +10,7 @@ const FEATURES = [
   { icon: GitBranch,  text: 'Multi-step approval workflows' },
   { icon: ShieldCheck, text: 'Role-based access control' },
   { icon: BarChart3,  text: 'Real-time analytics & reporting' },
-  { icon: Sparkles,   text: 'Automated routing & notifications' },
+  { icon: Workflow,   text: 'Automated routing & notifications' },
 ];
 
 export default function Login() {
@@ -39,7 +39,7 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex bg-white dark:bg-slate-950">
+    <div className="min-h-screen flex bg-[#fbfaf7] dark:bg-[#171812]">
       {/* ── Left brand panel ───────────────────────────────────── */}
       <motion.aside
         initial={{ opacity: 0 }}
@@ -59,7 +59,7 @@ export default function Login() {
 
         {/* Logo */}
         <div className="relative flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center">
+          <div className="w-11 h-11 rounded-xl bg-[#c49a5c] text-[#17251f] flex items-center justify-center shadow-lg">
             <GitBranch className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -100,9 +100,9 @@ export default function Login() {
       {/* ── Right form panel ──────────────────────────────────── */}
       <div className="flex-1 flex flex-col">
         {/* Top bar — mobile logo + register link */}
-        <div className="flex items-center justify-between px-6 lg:px-12 py-5 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex items-center justify-between px-6 lg:px-12 py-5 border-b border-[#e7e3d8] dark:border-[#34332d]">
           <div className="flex items-center gap-2.5 lg:hidden">
-            <div className="w-8 h-8 rounded-md bg-navy-700 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-lg bg-[#315e49] flex items-center justify-center">
               <GitBranch className="w-4 h-4 text-white" />
             </div>
             <span className="font-semibold text-slate-900 dark:text-white text-sm">WorkFlow Pro</span>
@@ -130,20 +130,6 @@ export default function Login() {
                 Enter your credentials to access the platform.
               </p>
             </div>
-
-            {/* Demo credentials */}
-            <details className="mb-6 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
-              <summary className="px-4 py-2.5 cursor-pointer text-xs font-semibold text-slate-600 dark:text-slate-400 select-none">
-                Demo credentials
-              </summary>
-              <div className="px-4 pb-3 pt-1 text-xs text-slate-600 dark:text-slate-400 space-y-1 font-mono">
-                <div>employee@enterprise.com</div>
-                <div>manager@enterprise.com</div>
-                <div>hr@enterprise.com</div>
-                <div>admin@enterprise.com</div>
-                <div className="pt-1 text-slate-500">Password: Password123!</div>
-              </div>
-            </details>
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="form-group">

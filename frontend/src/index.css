@@ -1,5 +1,5 @@
-/* Typography: IBM Plex Sans (distinctive enterprise feel) + IBM Plex Mono for data */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+/* Typography: a softer, contemporary enterprise typeface */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,36 +7,36 @@
 
 /* ── Refined design tokens ────────────────────────────────────── */
 :root {
-  /* Brand */
-  --color-brand-50:  #f0f4ff;
-  --color-brand-100: #dde7ff;
-  --color-brand-200: #bcd0ff;
-  --color-brand-300: #8eb1ff;
-  --color-brand-400: #5a85ff;
-  --color-brand-500: #2f5cf0;
-  --color-brand-600: #1e44d4;
-  --color-brand-700: #1834a8;
-  --color-brand-800: #142a85;
-  --color-brand-900: #0f2167;
+  /* Brand — forest and copper */
+  --color-brand-50:  #eef6f2;
+  --color-brand-100: #dbeadf;
+  --color-brand-200: #bdd7c4;
+  --color-brand-300: #91baa1;
+  --color-brand-400: #65977a;
+  --color-brand-500: #42775a;
+  --color-brand-600: #315e49;
+  --color-brand-700: #274b3b;
+  --color-brand-800: #203d32;
+  --color-brand-900: #192f28;
 
-  /* Neutrals — warm-tinted for a premium feel */
-  --color-ink-50:  #fafaf9;
-  --color-ink-100: #f5f5f4;
-  --color-ink-200: #e7e5e4;
-  --color-ink-300: #d6d3d1;
-  --color-ink-400: #a8a29e;
-  --color-ink-500: #78716c;
-  --color-ink-600: #57534e;
-  --color-ink-700: #44403c;
-  --color-ink-800: #292524;
-  --color-ink-900: #1c1917;
-  --color-ink-950: #0c0a09;
+  /* Neutrals — warm graphite */
+  --color-ink-50:  #fbfaf7;
+  --color-ink-100: #f3f1eb;
+  --color-ink-200: #e7e3d8;
+  --color-ink-300: #cfc9bb;
+  --color-ink-400: #aaa393;
+  --color-ink-500: #7d776b;
+  --color-ink-600: #625e54;
+  --color-ink-700: #4a473f;
+  --color-ink-800: #34332d;
+  --color-ink-900: #24251f;
+  --color-ink-950: #171812;
 
   /* Status — desaturated, corporate */
-  --color-success-500: #0d9488;
-  --color-success-600: #0f766e;
-  --color-warning-500: #d97706;
-  --color-warning-600: #b45309;
+  --color-success-500: #3f7f5b;
+  --color-success-600: #326648;
+  --color-warning-500: #b8792d;
+  --color-warning-600: #95601f;
   --color-danger-500:  #dc2626;
   --color-danger-600:  #b91c1c;
 }
@@ -56,7 +56,7 @@
   body {
     background-color: var(--color-ink-50);
     color: var(--color-ink-900);
-    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
     font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -66,7 +66,7 @@
     color: var(--color-ink-100);
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-family: 'Manrope', system-ui, sans-serif;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
@@ -169,7 +169,7 @@
 
   /* Cards */
   .card {
-    @apply rounded-lg border;
+    @apply rounded-xl border;
     background-color: white;
     border-color: var(--color-ink-200);
     box-shadow: 0 1px 2px rgba(28,25,23,0.03);
@@ -198,7 +198,7 @@
   .btn-primary {
     background-color: var(--color-brand-600);
     color: white;
-    box-shadow: 0 1px 2px rgba(30,68,212,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+    box-shadow: 0 1px 2px rgba(39,75,59,0.22), inset 0 1px 0 rgba(255,255,255,0.1);
   }
   .btn-primary:hover { background-color: var(--color-brand-700); }
   .btn-primary:active { background-color: var(--color-brand-800); }
@@ -342,9 +342,9 @@
   /* Subtle navy panel — used on the auth pages' left side */
   .auth-panel {
     background:
-      radial-gradient(circle at 20% 20%, rgba(47, 92, 240, 0.12), transparent 50%),
-      radial-gradient(circle at 80% 80%, rgba(47, 92, 240, 0.08), transparent 50%),
-      linear-gradient(160deg, #0a0e1e 0%, #142a85 70%, #1e44d4 100%);
+      radial-gradient(circle at 82% 12%, rgba(191, 154, 96, 0.16), transparent 28rem),
+      radial-gradient(circle at 12% 88%, rgba(109, 157, 130, 0.14), transparent 24rem),
+      linear-gradient(145deg, #17251f 0%, #203c31 58%, #315e49 100%);
   }
 }
 

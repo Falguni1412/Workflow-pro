@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { motion } from 'framer-motion';
-import { ClipboardList, CheckCircle, XCircle, Clock, Activity } from 'lucide-react';
+import { ClipboardList, CheckCircle, XCircle, Clock, Activity, Plus, ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { fetchDashboardStats } from '../store/slices/requestSlice';
 import { StatCard, SkeletonStatCard } from '../components/common/StatCard';
 import StatusBadge from '../components/common/StatusBadge';
@@ -13,10 +14,10 @@ import { formatDistanceToNow } from 'date-fns';
 
 // Corporate palette for charts
 const CHART_COLORS = {
-  pending:  '#f59e0b',
-  approved: '#059669',
+  pending:  '#b8792d',
+  approved: '#42775a',
   rejected: '#dc2626',
-  areaFill: '#2563eb',
+  areaFill: '#315e49',
 };
 
 const areaChartData = [
@@ -54,14 +55,21 @@ export default function Dashboard() {
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="space-y-5">
       {/* Header */}
-      <motion.div variants={item} className="page-header">
-        <h1 className="page-title">
-          {greeting()}, {user?.name?.split(' ')[0]}
-        </h1>
-        <p className="page-subtitle">
-          Here's your workflow overview for{' '}
-          {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
-        </p>
+      <motion.div variants={item} className="page-header flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8a7a5e] mb-1.5">Operations overview</p>
+          <h1 className="page-title text-[28px]">
+            {greeting()}, {user?.name?.split(' ')[0]}
+          </h1>
+          <p className="page-subtitle">
+            {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
+          </p>
+        </div>
+        <Link to="/app/submit/leave" className="btn btn-primary self-start sm:self-auto">
+          <Plus className="w-4 h-4" />
+          New request
+          <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
+        </Link>
       </motion.div>
 
       {/* Stat Cards */}
@@ -74,19 +82,19 @@ export default function Dashboard() {
               title="Pending"
               value={stats?.pending ?? '—'}
               icon={Clock}
-              iconBg="bg-amber-50 dark:bg-amber-900/20"
+              iconBg="bg-[#f3eadb] dark:bg-[#b8792d]/15"
               trendLabel="Awaiting action"
               trend="neutral"
-              iconColor="text-amber-600 dark:text-amber-400"
+              iconColor="text-[#95601f] dark:text-[#d1a367]"
             />
             <StatCard
               title="Approved"
               value={stats?.approved ?? '—'}
               icon={CheckCircle}
-              iconBg="bg-emerald-50 dark:bg-emerald-900/20"
+              iconBg="bg-[#e7efe9] dark:bg-[#42775a]/15"
               trendLabel="Fully completed"
               trend="up"
-              iconColor="text-emerald-600 dark:text-emerald-400"
+              iconColor="text-[#42775a] dark:text-[#91baa1]"
             />
             <StatCard
               title="Rejected"
@@ -101,7 +109,7 @@ export default function Dashboard() {
               title="Total Requests"
               value={((stats?.pending ?? 0) + (stats?.approved ?? 0) + (stats?.rejected ?? 0)) || '—'}
               icon={ClipboardList}
-              iconBg="bg-corporate-50 dark:bg-corporate-900/20"
+              iconBg="bg-[#eceae2] dark:bg-[#315e49]/15"
               trendLabel="All time"
               trend="neutral"
               iconColor="text-corporate-600 dark:text-corporate-400"

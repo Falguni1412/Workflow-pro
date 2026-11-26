@@ -9,7 +9,7 @@ export default function AppLayout() {
   const sidebarWidth = collapsed ? 72 : 256;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="min-h-screen bg-[#f6f5f0] dark:bg-[#171812]">
       <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} />
       <Navbar sidebarWidth={sidebarWidth} />
 
@@ -18,7 +18,7 @@ export default function AppLayout() {
         transition={{ duration: 0.25, ease: 'easeInOut' }}
         className="pt-16 min-h-screen"
       >
-        <div className="p-6 max-w-[1400px] mx-auto animate-fade-in">
+        <div className="px-5 sm:px-7 lg:px-9 py-7 max-w-[1480px] mx-auto animate-fade-in">
           <Outlet />
         </div>
       </motion.main>

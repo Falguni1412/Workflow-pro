@@ -36,12 +36,12 @@ export default function Navbar({ sidebarWidth }) {
 
   return (
     <header
-      className="fixed top-0 right-0 z-30 flex items-center h-14 px-4 gap-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800"
+      className="fixed top-0 right-0 z-30 flex items-center h-16 px-5 gap-3 bg-[#fbfaf7]/95 dark:bg-[#1d211b]/95 backdrop-blur-md border-b border-[#e7e3d8] dark:border-[#34332d]"
       style={{ left: sidebarWidth }}
     >
       {/* Logo — visible on medium+ screens */}
       <Link to="/app/dashboard" className="hidden md:flex items-center gap-2 pr-3 border-r border-slate-200 dark:border-slate-700 mr-1">
-        <div className="w-7 h-7 rounded-md bg-navy-700 flex items-center justify-center flex-shrink-0">
+        <div className="w-8 h-8 rounded-md bg-[#315e49] flex items-center justify-center flex-shrink-0">
           <GitBranch className="w-3.5 h-3.5 text-white" />
         </div>
         <span className="text-sm font-semibold text-slate-800 dark:text-white whitespace-nowrap">WorkFlow Pro</span>
@@ -159,7 +159,7 @@ export default function Navbar({ sidebarWidth }) {
           onClick={() => { setShowProfile(v => !v); setShowNotifs(false); }}
           className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
         >
-          <div className="w-7 h-7 rounded-md bg-navy-700 flex items-center justify-center flex-shrink-0">
+          <div className="w-8 h-8 rounded-md bg-[#315e49] flex items-center justify-center flex-shrink-0">
             <span className="text-xs font-semibold text-white">{initials}</span>
           </div>
           <div className="hidden sm:block text-left">
