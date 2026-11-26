@@ -34,7 +34,22 @@ export default function Login() {
     if (loginUser.fulfilled.match(result)) {
       toast.success(`Welcome back, ${result.payload.name}!`);
     } else {
-      toast.error(result.payload || 'Login failed');
+      const message =
+        result.payload === 'Invalid email or password'
+          ? 'Invalid details. Please check your email and password.'
+          : result.payload || 'Unable to sign in. Please try again.';
+      toast.error(message, {
+        id: 'login-error',
+        duration: 4500,
+        style: {
+          border: '1px solid #fecaca',
+          background: '#fff7f7',
+          color: '#991b1b',
+          padding: '12px 14px',
+          fontSize: '14px',
+        },
+        icon: '!',
+      });
     }
   };
 
@@ -140,7 +155,7 @@ export default function Login() {
                   type="email"
                   autoComplete="email"
                   required
-                  className="input"
+                  className={`input ${error ? 'border-rose-400 dark:border-rose-700' : ''}`}
                   placeholder="you@company.com"
                   value={form.email}
                   onChange={handleChange}
@@ -156,7 +171,7 @@ export default function Login() {
                     type={showPw ? 'text' : 'password'}
                     autoComplete="current-password"
                     required
-                    className="input pr-10"
+                    className={`input pr-10 ${error ? 'border-rose-400 dark:border-rose-700' : ''}`}
                     placeholder="••••••••"
                     value={form.password}
                     onChange={handleChange}
@@ -193,11 +208,15 @@ export default function Login() {
 
               {error && (
                 <motion.div
+                  role="alert"
+                  aria-live="assertive"
                   initial={{ opacity: 0, y: -4 }}
                   animate={{ opacity: 1, y: 0 }}
                   className="p-3 rounded-lg bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800 text-sm text-rose-700 dark:text-rose-400"
                 >
-                  {error}
+                  {error === 'Invalid email or password'
+                    ? 'Invalid details. Please check your email and password.'
+                    : error}
                 </motion.div>
               )}
 

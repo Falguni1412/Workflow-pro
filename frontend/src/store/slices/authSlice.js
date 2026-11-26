@@ -8,7 +8,16 @@ export const loginUser = createAsyncThunk('auth/login', async (credentials, { re
     localStorage.setItem('authToken', data.token);
     return data;
   } catch (err) {
-    return rejectWithValue(err.response?.data?.message || 'Login failed');
+    if (err.response?.data?.message) {
+      return rejectWithValue(err.response.data.message);
+    }
+    if (err.code === 'ECONNABORTED') {
+      return rejectWithValue('The server took too long to respond. Please try again.');
+    }
+    if (!err.response) {
+      return rejectWithValue('Cannot connect to the server. Please check your connection.');
+    }
+    return rejectWithValue('Unable to sign in. Please try again.');
   }
 });
 
